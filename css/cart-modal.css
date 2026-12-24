@@ -203,3 +203,31 @@
   text-decoration: underline;
   cursor: pointer;
 }
+.co-pictures { font-size: 14px; color: var(--cream); margin-bottom: 10px; }
+.form-submit:disabled { opacity: 0.6; cursor: wait; }
+
+/* Customer pictures in cart */
+.cart-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cart-photo {
+  position: relative;
+  width: 48px; height: 48px;
+  padding: 0; border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+  background: none; cursor: pointer;
+}
+.cart-photo img  { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cart-photo span {
+  position: absolute; top: 0; right: 0;
+  background: rgba(0,0,0,0.75); color: #fff;
+  font-size: 11px; line-height: 1; padding: 3px 4px;
+  border-bottom-left-radius: 6px;
+}
+.cart-photo-add {
+  position: relative;
+  display: inline-flex; align-items: center;
+  min-height: 40px; padding: 0 14px;
+  border: 1.5px dashed var(--amber); border-radius: 8px;
+  color: var(--amber); font-size: 13px; font-weight: 600;
+  cursor: pointer;
+}
+.cart-photo-add input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }

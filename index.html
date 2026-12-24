@@ -492,17 +492,29 @@
         </label>
       </div>
     </div>
-    <button type="submit" class="form-submit">💬 Send Order on WhatsApp</button>
+    <button type="submit" class="form-submit" id="co-submit">💬 Send Order on WhatsApp</button>
     </form>
 
     <div id="checkoutDone" hidden>
       <h3>One last step</h3>
-      <p class="modal-sub">Your order <strong id="co-ref"></strong> is written in WhatsApp. Press <strong>send</strong> there so we receive it.</p>
-      <button class="form-submit" onclick="finishOrder()">✅ I have sent it</button>
-      <button class="co-again" onclick="reopenWhatsApp()">WhatsApp didn't open? Try again</button>
+      <p class="co-pictures" id="co-pictures"></p>
+      <p class="modal-sub">Your order <strong id="co-ref"></strong> is ready in WhatsApp. Press <strong>send</strong> there so we receive it.</p>
+      <button class="form-submit" onclick="openOrderInWhatsApp()">💬 Open WhatsApp</button>
+      <button class="co-again" onclick="finishOrder()">I have sent it</button>
     </div>
   </div>
 </div>
+
+
+<!-- Netlify reads this hidden form when the site is published, so it can
+     receive customers' pictures. js/checkout.js sends them. Do not delete. -->
+<form name="order-pictures" method="POST" enctype="multipart/form-data" data-netlify="true" hidden>
+  <input type="text" name="order" />
+  <input type="text" name="name" />
+  <input type="tel" name="phone" />
+  <input type="text" name="product" />
+  <input type="file" name="picture" />
+</form>
 
 
 <!-- Toast & WhatsApp button -->

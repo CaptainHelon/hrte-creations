@@ -19,6 +19,7 @@
    price: a number → shows Add to Cart
    price: null     → shows Order, which opens the custom order form
    notePrompt      → optional hint in the cart's details box
+   photoUpload: true → customer can add pictures in the cart
    isCustom: true  → amber badge instead of orange
    ══════════════════════════════════════════════ */
 
@@ -26,6 +27,7 @@ const PRODUCTS = [
   {
     id: 1,
     name: 'Wooden Photo Engraving',
+    photoUpload: true,
     category: 'laser gift',
     price: 700,
     badge: 'Popular',
@@ -36,6 +38,8 @@ const PRODUCTS = [
   {
     id: 2,
     name: 'Custom Key Tag',
+    notePrompt: 'Name or text for the key tag',
+    photoUpload: true,
     category: 'laser gift',
     price: 250,
     badge: 'Bestseller',
@@ -56,6 +60,7 @@ const PRODUCTS = [
   {
     id: 4,
     name: 'Business Logo Sign',
+    photoUpload: true,
     category: 'laser business',
     price: 1200,
     badge: null,
@@ -78,6 +83,7 @@ const PRODUCTS = [
   {
     id: 7,
     name: 'Couple Photo Engraving',
+    photoUpload: true,
     category: 'laser gift',
     price: 700,
     badge: 'Gift',

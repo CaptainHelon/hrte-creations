@@ -20,6 +20,11 @@ function loadCart() {
     .map(i => ({ id: i.id, qty: i.qty, note: i.note || '' }));
 }
 
+/* Pictures customers add, by product id: { 2: [{ file, url }] }.
+   Kept in memory only, so they must be added again after a page reload. */
+const photos = {};
+const MAX_PHOTOS = 5;
+
 function getProduct(id) {
   return PRODUCTS.find(p => p.id === id);
 }
@@ -46,12 +51,14 @@ function addToCart(id) {
   }
 
   refreshCart();
-  showToast(`✅ ${getProduct(id).name} added!`);
+  const p = getProduct(id);
+  showToast(p.photoUpload ? `✅ ${p.name} added! Open the cart to add your picture.` : `✅ ${p.name} added!`);
 }
 
 
 /* ── REMOVE FROM CART ── */
 function removeFromCart(id) {
+  delete photos[id];
   cart = cart.filter(i => i.id !== id);
   refreshCart();
 }
@@ -80,8 +87,48 @@ function setNote(id, text) {
 }
 
 
+/* ── PICTURES FOR PRINTING / ENGRAVING ── */
+function addPhotos(id, input) {
+  const list  = photos[id] || (photos[id] = []);
+  const added = [...input.files].filter(f => f.type.startsWith('image/'));
+
+  if (added.length < input.files.length) {
+    showToast('Please choose a picture file, such as JPG or PNG.');
+  } else if (list.length + added.length > MAX_PHOTOS) {
+    showToast(`You can add up to ${MAX_PHOTOS} pictures for each product.`);
+  }
+
+  added.slice(0, MAX_PHOTOS - list.length)
+    .forEach(file => list.push({ file, url: URL.createObjectURL(file) }));
+  renderCartItems();
+}
+
+function removePhoto(id, index) {
+  const [removed] = photos[id].splice(index, 1);
+  URL.revokeObjectURL(removed.url);
+  renderCartItems();
+}
+
+function photoBox(id) {
+  const list = photos[id] || [];
+  return `
+        <div class="cart-photos">
+          ${list.map((photo, n) => `
+          <button type="button" class="cart-photo" aria-label="Remove picture ${n + 1}" onclick="removePhoto(${id}, ${n})">
+            <img src="${photo.url}" alt="Your picture ${n + 1}" /><span>✕</span>
+          </button>`).join('')}
+          ${list.length < MAX_PHOTOS ? `
+          <label class="cart-photo-add">
+            📷 ${list.length ? 'Add another' : 'Upload your picture'}
+            <input type="file" accept="image/*" multiple onchange="addPhotos(${id}, this)" />
+          </label>` : ''}
+        </div>`;
+}
+
+
 /* ── EMPTY THE CART ── */
 function clearCart() {
+  Object.keys(photos).forEach(id => delete photos[id]);
   cart = [];
   refreshCart();
 }
@@ -142,6 +189,7 @@ function renderCartItems() {
                aria-label="Details for ${p.name}"
                placeholder="${p.notePrompt || 'Name, text or size you want'}"
                value="${escapeHtml(i.note)}" oninput="setNote(${i.id}, this.value)" />
+        ${p.photoUpload ? photoBox(i.id) : ''}
       </div>
       <button class="cart-item-remove" aria-label="Remove ${p.name}" onclick="removeFromCart(${i.id})">🗑️</button>
     </div>`;
