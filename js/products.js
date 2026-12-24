@@ -16,8 +16,10 @@
    'custom'   → Custom filter
    You can combine: 'laser gift' shows in both Laser AND Gifts
 
-   isCustom: true  → shows Quote + Order buttons
-   isCustom: false → shows Add to Cart button
+   price: a number → shows Add to Cart
+   price: null     → shows Order, which opens the custom order form
+   notePrompt      → optional hint in the cart's details box
+   isCustom: true  → amber badge instead of orange
    ══════════════════════════════════════════════ */
 
 const PRODUCTS = [
@@ -64,6 +66,7 @@ const PRODUCTS = [
   {
     id: 5,
     name: 'Custom 3D Phone Cover',
+    notePrompt: 'Phone model and name to add',
     category: '3d',
     price: 2500,
     badge: 'Custom',
@@ -148,15 +151,14 @@ function renderProducts(filter) {
             ${p.price ? 'Rs ' + p.price : 'Quote'}
             ${p.price ? '<span>/ piece</span>' : ''}
           </div>
-          ${p.isCustom
-            ? `<div class="product-btn-row">
-                ${p.category.includes('3d')
-                  ? `<a href="3d-calculator.html" class="calc-mini-btn" title="Get instant price estimate">🖩 Quote</a>`
-                  : ''}
-                <button class="add-to-cart custom-order" onclick="scrollToSection('custom')">✏️ Order</button>
-               </div>`
-            : `<button class="add-to-cart" onclick="addToCart(${p.id})">+ Add</button>`
-          }
+          <div class="product-btn-row">
+            ${p.category.includes('3d')
+              ? `<a href="3d-calculator.html" class="calc-mini-btn" title="Get instant price estimate">🖩 Quote</a>`
+              : ''}
+            ${p.price
+              ? `<button class="add-to-cart" onclick="addToCart(${p.id})">+ Add</button>`
+              : `<button class="add-to-cart custom-order" onclick="scrollToSection('custom')">✏️ Order</button>`}
+          </div>
         </div>
       </div>
     </div>

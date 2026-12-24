@@ -57,8 +57,9 @@
   border-radius: 10px;
   padding: 14px;
 }
-.cart-item-icon    { font-size: 36px; }
-.cart-item-details { flex: 1; }
+.cart-item-icon    { font-size: 36px; width: 56px; height: 56px; flex-shrink: 0; border-radius: 8px; overflow: hidden; }
+.cart-item-details { flex: 1; min-width: 0; }
+.cart-note         { margin-top: 10px; padding: 8px 10px; font-size: 13px; }
 .cart-item-name    { font-size: 14px; font-weight: 600; color: var(--cream); margin-bottom: 4px; }
 .cart-item-price   { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--amber); letter-spacing: 1px; }
 
@@ -179,3 +180,26 @@
 .payment-option-text h4  { font-size: 15px; font-weight: 600; color: var(--cream); }
 .payment-option-text p   { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .payment-option input[type="radio"] { margin-left: auto; accent-color: var(--amber); width: 16px; height: 16px; }
+
+/* Order summary and last step inside modal */
+.co-summary {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+.co-line       { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; padding: 4px 0; }
+.co-line span:last-child { white-space: nowrap; }
+.co-line small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.co-total      { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 10px; font-weight: 700; color: var(--cream); }
+.co-delivery   { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.co-again {
+  display: block;
+  margin: 16px auto 0;
+  background: none; border: none;
+  color: var(--amber);
+  font-family: inherit; font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
