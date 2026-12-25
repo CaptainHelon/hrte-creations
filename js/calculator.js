@@ -248,7 +248,7 @@ function render3D(buffer) {
   const w=canvas.offsetWidth||600;
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
   renderer.setSize(w,320); renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-  renderer.setClearColor(0x0d0d0d); currentRenderer=renderer;
+  renderer.setClearColor(0xefefef); currentRenderer=renderer;
 
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(45,w/320,0.1,100000);
@@ -272,7 +272,7 @@ function render3D(buffer) {
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.computeVertexNormals(); geo.center();
 
-  const mat=new THREE.MeshPhongMaterial({color:0xc8853a,specular:0x222222,shininess:60});
+  const mat=new THREE.MeshPhongMaterial({color:0x8c8c8c,specular:0x222222,shininess:60});
   const mesh=new THREE.Mesh(geo,mat); scene.add(mesh);
 
   const box=new THREE.Box3().setFromObject(mesh);
@@ -282,7 +282,7 @@ function render3D(buffer) {
 
   scene.add(new THREE.AmbientLight(0xffffff,0.5));
   const dl=new THREE.DirectionalLight(0xffffff,0.8); dl.position.set(1,2,3); scene.add(dl);
-  const dl2=new THREE.DirectionalLight(0xffa040,0.4); dl2.position.set(-2,-1,-1); scene.add(dl2);
+  const dl2=new THREE.DirectionalLight(0xffffff,0.4); dl2.position.set(-2,-1,-1); scene.add(dl2);
 
   let rot=0;
   (function animate(){

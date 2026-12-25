@@ -32,8 +32,8 @@ function newOrderRef() {
 }
 
 
-function photoCount(id) {
-  return (photos[id] || []).length;
+function photoCount(key) {
+  return (photos[key] || []).length;
 }
 
 
@@ -68,7 +68,7 @@ async function uploadPhoto(ref, name, phone, productName, photo) {
   data.append('name', name);
   data.append('phone', phone);
   data.append('product', productName);
-  const file = await shrinkPhoto(photo.file);
+  const file = photo.asIs ? photo.file : await shrinkPhoto(photo.file);
   data.append('picture', file, file.name);
 
   const res = await fetch('/', { method: 'POST', body: data, signal: AbortSignal.timeout(60000) });
@@ -77,8 +77,8 @@ async function uploadPhoto(ref, name, phone, productName, photo) {
 
 /* Returns how many pictures did not go through */
 async function uploadAllPhotos(ref, name, phone) {
-  const uploads = cart.flatMap(i => (photos[i.id] || [])
-    .map(photo => uploadPhoto(ref, name, phone, getProduct(i.id).name, photo)));
+  const uploads = cart.flatMap(i => (photos[i.key] || [])
+    .map(photo => uploadPhoto(ref, name, phone, lineName(i), photo)));
   const results = await Promise.allSettled(uploads);
   return results.filter(r => r.status === 'rejected').length;
 }
@@ -92,8 +92,8 @@ function openCheckout() {
   document.getElementById('co-summary').innerHTML = cart.map(i => {
     const p = getProduct(i.id);
     return `<div class="co-line">
-        <span>${p.name} × ${i.qty}${i.note.trim() ? `<small>${escapeHtml(i.note.trim())}</small>` : ''}${p.photoUpload ? `<small>${photoCount(i.id) ? `📷 Pictures: ${photoCount(i.id)}` : '📷 No picture added. Go back to the cart to add one.'}</small>` : ''}</span>
-        <span>Rs ${(p.price * i.qty).toLocaleString()}</span>
+        <span>${escapeHtml(lineName(i))} × ${i.qty}${i.note.trim() ? `<small>${escapeHtml(i.note.trim())}</small>` : ''}${p.photoUpload ? `<small>${photoCount(i.key) ? `📷 Pictures: ${photoCount(i.key)}` : '📷 No picture added. Go back to the cart to add one.'}</small>` : ''}</span>
+        <span>Rs ${(unitPrice(i) * i.qty).toLocaleString()}</span>
       </div>`;
   }).join('') + `
       <div class="co-line co-total"><span>Items total</span><span>Rs ${cartTotal().toLocaleString()}</span></div>
@@ -127,14 +127,14 @@ async function placeOrder(e) {
   const value   = id => document.getElementById(id).value.trim();
   const payment = document.querySelector('input[name="payment"]:checked').value;
   const ref     = newOrderRef();
-  const total   = cart.reduce((sum, i) => sum + photoCount(i.id), 0);
+  const total   = cart.reduce((sum, i) => sum + photoCount(i.key), 0);
   let failed    = 0;
 
   if (total > 0) {
     const button = document.getElementById('co-submit');
     const label  = button.textContent;
     button.disabled    = true;
-    button.textContent = '⏳ Sending your pictures…';
+    button.textContent = '⏳ Sending your files…';
     failed = await uploadAllPhotos(ref, value('co-name'), value('co-phone'));
     button.disabled    = false;
     button.textContent = label;
@@ -147,10 +147,10 @@ async function placeOrder(e) {
     `Items:`,
     ...cart.flatMap(i => {
       const p    = getProduct(i.id);
-      const line = `- ${p.name} x${i.qty} = Rs ${(p.price * i.qty).toLocaleString()}`;
+      const line = `- ${lineName(i)} x${i.qty} = Rs ${(unitPrice(i) * i.qty).toLocaleString()}`;
       const more = [];
       if (i.note.trim())    more.push(`  Details: ${i.note.trim()}`);
-      if (photoCount(i.id)) more.push(`  Pictures: ${photoCount(i.id)}`);
+      if (photoCount(i.key)) more.push(`  ${p.photoUpload ? 'Pictures' : 'Files'}: ${photoCount(i.key)}`);
       return [line, ...more];
     }),
     `Items total: Rs ${cartTotal().toLocaleString()} (delivery extra)`,
@@ -161,8 +161,8 @@ async function placeOrder(e) {
   if (value('co-email')) lines.push(`Email: ${value('co-email')}`);
   lines.push(`Address: ${value('co-address')}`, `Payment: ${PAYMENT_LABELS[payment]}`);
 
-  if (failed)     lines.push(`Pictures: I will send them in this chat`);
-  else if (total) lines.push(`Pictures: uploaded on the website (${total})`);
+  if (failed)     lines.push(`Pictures / files: I will send them in this chat`);
+  else if (total) lines.push(`Pictures / files: uploaded on the website (${total})`);
 
   lastOrderUrl = whatsappUrl(lines);
   /* Browsers block a new tab after the wait for an upload,
@@ -170,8 +170,8 @@ async function placeOrder(e) {
   if (total === 0) window.open(lastOrderUrl, '_blank');
 
   document.getElementById('co-pictures').textContent =
-    failed ? '⚠️ Your pictures could not be uploaded. Please attach them in the WhatsApp chat after you send the order.'
-    : total ? '✅ We have received your pictures.' : '';
+    failed ? '⚠️ Your pictures or files could not be uploaded. Please attach them in the WhatsApp chat after you send the order.'
+    : total ? '✅ We have received your files.' : '';
   document.getElementById('co-ref').textContent  = ref;
   document.getElementById('checkoutForm').hidden = true;
   document.getElementById('checkoutDone').hidden = false;

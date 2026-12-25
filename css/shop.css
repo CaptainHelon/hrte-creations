@@ -20,16 +20,16 @@
   border-radius: 50px;
   cursor: pointer;
   font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   transition: all 0.2s;
 }
 .filter-btn:hover,
 .filter-btn.active {
-  border-color: var(--amber);
-  color: var(--amber);
-  background: rgba(200,133,58,0.08);
+  border-color: var(--accent);
+  color: var(--accent);
 }
+.filter-btn.active { background: var(--accent); color: #fff; }
 
 /* ── PRODUCT GRID ── */
 .products-grid {
@@ -48,9 +48,9 @@
   cursor: pointer;
 }
 .product-card:hover {
-  border-color: rgba(200,133,58,0.4);
+  border-color: rgba(0,0,0,0.4);
   transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.12);
 }
 
 .product-img {
@@ -65,22 +65,22 @@
 .product-badge {
   position: absolute;
   top: 12px; left: 12px;
-  background: var(--orange);
+  background: var(--badge);
   color: #fff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 20px;
 }
-.product-badge.custom { background: var(--amber); color: #000; }
+.product-badge.custom { background: var(--accent); color: #fff; }
 
 .product-info { padding: 20px; }
 
 .product-cat {
-  font-size: 11px;
-  color: var(--amber);
+  font-size: 13px;
+  color: var(--accent);
   letter-spacing: 2px;
   text-transform: uppercase;
   font-weight: 600;
@@ -88,55 +88,55 @@
 }
 .product-name {
   font-family: 'Playfair Display', serif;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
-  color: var(--cream);
+  color: var(--heading);
   margin-bottom: 6px;
 }
 .product-desc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.5;
   margin-bottom: 16px;
 }
 
-.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
 .product-price {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 24px;
-  color: var(--amber);
+  color: var(--accent);
   letter-spacing: 1px;
 }
 .product-price span {
   font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 400;
 }
 
 /* Add to cart button */
 .add-to-cart {
-  background: var(--amber);
-  color: #000;
+  background: var(--accent);
+  color: #fff;
   border: none;
   padding: 8px 18px;
   border-radius: 50px;
   cursor: pointer;
   font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   display: flex; align-items: center; gap: 6px;
   transition: all 0.2s;
 }
-.add-to-cart:hover { background: var(--amber-lt); transform: scale(1.05); }
+.add-to-cart:hover { background: var(--accent-lt); transform: scale(1.05); }
 
 .add-to-cart.custom-order {
   background: transparent;
-  border: 1.5px solid var(--amber);
-  color: var(--amber);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
 }
-.add-to-cart.custom-order:hover { background: var(--amber); color: #000; }
+.add-to-cart.custom-order:hover { background: var(--accent); color: #fff; }
 
 /* Row with Quote + Order buttons (3D custom products) */
 .product-btn-row {
@@ -151,9 +151,9 @@
   align-items: center;
   gap: 5px;
   background: transparent;
-  border: 1.5px solid var(--amber);
-  color: var(--amber);
-  font-size: 12px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-size: 14px;
   font-weight: 600;
   padding: 7px 12px;
   border-radius: 50px;
@@ -162,4 +162,20 @@
   transition: all .2s;
   font-family: 'DM Sans', sans-serif;
 }
-.calc-mini-btn:hover { background: var(--amber); color: #000; }
+.calc-mini-btn:hover { background: var(--accent); color: #fff; }
+
+/* Wood size menu on engraving products */
+.size-picker {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13px; font-weight: 600; color: var(--text);
+}
+.size-picker select {
+  flex: 1; max-width: 170px; min-height: 40px;
+  background: var(--surface2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 0 10px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  cursor: pointer;
+}
+.product-price b { font-weight: inherit; }

@@ -9,13 +9,12 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 48px;
-  background: rgba(10,10,10,0.85);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(200,133,58,0.15);
+  padding: 12px 48px;
+  background: #000;
+  border-bottom: 1px solid rgba(0,0,0,0.15);
   transition: padding 0.3s;
 }
-nav.scrolled { padding: 12px 48px; }
+nav.scrolled { padding: 6px 48px; }
 
 /* Logo */
 .nav-logo {
@@ -25,26 +24,21 @@ nav.scrolled { padding: 12px 48px; }
   text-decoration: none;
 }
 .logo-icon {
-  width: 42px; height: 42px;
-  background: var(--amber);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 20px;
-  color: #000;
-  letter-spacing: 1px;
+  width: 64px; height: 64px;
+  display: block;
 }
 .logo-text {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-  color: var(--cream);
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 23px;
+  color: var(--heading);
   line-height: 1.1;
 }
 .logo-text span {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 3px;
-  color: var(--amber);
+  color: var(--accent);
   font-family: 'DM Sans', sans-serif;
   font-weight: 500;
   text-transform: uppercase;
@@ -53,14 +47,14 @@ nav.scrolled { padding: 12px 48px; }
 /* Links */
 .nav-links { display: flex; gap: 36px; list-style: none; }
 .nav-links a {
-  color: var(--muted);
+  color: var(--text);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.5px;
   transition: color 0.2s;
 }
-.nav-links a:hover { color: var(--amber); }
+.nav-links a:hover { color: var(--accent); }
 
 /* Actions (cart + whatsapp) */
 .nav-actions { display: flex; align-items: center; gap: 16px; }
@@ -74,19 +68,19 @@ nav.scrolled { padding: 12px 48px; }
   border-radius: 50px;
   cursor: pointer;
   font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   display: flex; align-items: center; gap: 8px;
   transition: all 0.2s;
 }
-.cart-btn:hover { border-color: var(--amber); color: var(--amber); }
+.cart-btn:hover { border-color: var(--accent); color: var(--accent); }
 
 .cart-count {
   position: absolute;
   top: -6px; right: -6px;
-  background: var(--orange);
-  color: #fff;
-  font-size: 11px;
+  background: var(--badge);
+  color: #000;
+  font-size: 13px;
   font-weight: 700;
   width: 18px; height: 18px;
   border-radius: 50%;
@@ -102,7 +96,7 @@ nav.scrolled { padding: 12px 48px; }
   border-radius: 50px;
   cursor: pointer;
   font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   display: flex; align-items: center; gap: 8px;
   text-decoration: none;

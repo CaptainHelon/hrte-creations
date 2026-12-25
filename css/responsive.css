@@ -3,10 +3,23 @@
    Edit this file to fix layout on small screens
    ══════════════════════════════════════════════ */
 
+/* Small laptops and tablets: tighter menu */
+@media (min-width: 901px) and (max-width: 1150px) {
+  nav, nav.scrolled { padding-left: 24px; padding-right: 24px; }
+  .nav-links   { gap: 20px; }
+  .nav-actions { gap: 10px; }
+}
+
 @media (max-width: 900px) {
 
   /* Navbar */
-  nav        { padding: 16px 24px; }
+  nav, nav.scrolled { padding: 8px 14px; }
+  .nav-logo   { gap: 8px; }
+  .logo-icon  { width: 50px; height: 50px; }
+  .logo-text  { font-size: 17px; }
+  .logo-text span { font-size: 9px; letter-spacing: 1.5px; }
+  .nav-actions { gap: 8px; }
+  .cart-btn, .whatsapp-btn { padding: 9px 12px; font-size: 14px; white-space: nowrap; gap: 5px; }
   .nav-links { display: none; }
 
   /* Sections */
@@ -14,7 +27,7 @@
   .stats-bar { padding: 20px 24px; }
 
   /* Hero — slides go full width on mobile */
-  .hero { padding: 70px 24px; }
+  .hero { padding: 90px 24px 70px; }
 
   .hero-slides {
     left: 0;
@@ -24,9 +37,9 @@
     width: 100%;
     background: linear-gradient(
       to right,
-      rgba(10,10,10,0.92) 0%,
-      rgba(10,10,10,0.75) 50%,
-      rgba(10,10,10,0.4)  100%
+      rgba(0,0,0,0.9) 0%,
+      rgba(0,0,0,0.75) 50%,
+      rgba(0,0,0,0.5)  100%
     );
   }
   .hero-content {
@@ -34,12 +47,20 @@
     max-width: 100%;
   }
 
+  .hero-tag { font-size: 12px; letter-spacing: 1px; }
+  .hero p { font-size: 19px; color: #e2e2e2; }
+  .hero .stat-num { font-size: 26px !important; }
+  .hero .stat-label { font-size: 16px; color: #d2d2d2; }
+
   /* Categories */
+  .about-head { flex-direction: column-reverse; align-items: flex-start; gap: 28px; }
+  .about-logo { width: 200px; height: 200px; align-self: center; }
   .cat-grid             { grid-template-columns: 1fr; }
   .cat-card:first-child { min-height: 320px; }
 
   /* Custom order form */
-  .custom-layout { grid-template-columns: 1fr; }
+  .custom-layout { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .order-form    { padding: 28px 20px; }
 
   /* Gallery */
   .gallery-grid { columns: 2; }
@@ -48,7 +69,14 @@
   .testimonials-grid { grid-template-columns: 1fr; }
 
   /* Footer */
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid  { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+
+  /* Checkout */
+  .modal { padding: 32px 20px; }
+
+  /* Pop-up message */
+  .toast { width: max-content; max-width: calc(100vw - 32px); white-space: normal; }
 
   /* Cart */
   .cart-sidebar { width: 100%; }

@@ -19,9 +19,33 @@
    price: a number → shows Add to Cart
    price: null     → shows Order, which opens the custom order form
    notePrompt      → optional hint in the cart's details box
+   woodSizes: true → customer picks a wood size, and the price is worked
+                     out from WOOD_PRICING below instead of price
    photoUpload: true → customer can add pictures in the cart
-   isCustom: true  → amber badge instead of orange
+   section: 'pcb'  → the Order button goes to that part of the page
+   priceText       → shown instead of "Quote" when price is null
+   isCustom: true  → marks a made-to-order product
    ══════════════════════════════════════════════ */
+
+/* Wood engraving sizes in cm. The laser cutter takes up to 28 cm,
+   and the smallest piece is 10 × 10 cm.
+   Final price = width × height × ratePerCm2 + jobFee, per piece.
+   Customers only see the final price. */
+const WOOD_PRICING = { ratePerCm2: 5.5, jobFee: 150 };
+const WOOD_SIDES   = [10, 15, 20, 25, 28];
+
+/* Every pair of sides: '10x10', '15x10', '15x15', '20x10' … '28x28' */
+const WOOD_SIZES = WOOD_SIDES.flatMap(w => WOOD_SIDES.filter(h => h <= w).map(h => `${w}x${h}`));
+
+function woodPrice(size) {
+  const [w, h] = size.split('x').map(Number);
+  return Math.round(w * h * WOOD_PRICING.ratePerCm2 + WOOD_PRICING.jobFee);
+}
+
+function sizeText(size) {
+  return size.replace('x', ' × ') + ' cm';
+}
+
 
 const PRODUCTS = [
   {
@@ -29,10 +53,10 @@ const PRODUCTS = [
     name: 'Wooden Photo Engraving',
     photoUpload: true,
     category: 'laser gift',
-    price: 700,
+    woodSizes: true,
     badge: 'Popular',
     icon: '<img src="images/13.jpeg" style="width:100%;height:100%;object-fit:cover;" />',
-    desc: 'Your photo engraved on 100×100mm wood. Varnished & finished. Customized orders are available!.',
+    desc: 'Your photo engraved on wood, varnished & finished. Choose your wood size below. Customized orders are available!',
     isCustom: true,
   },
   {
@@ -85,10 +109,10 @@ const PRODUCTS = [
     name: 'Couple Photo Engraving',
     photoUpload: true,
     category: 'laser gift',
-    price: 700,
+    woodSizes: true,
     badge: 'Gift',
      icon: '<img src="images/couple1.jpeg" style="width:100%;height:100%;object-fit:cover;" />',
-    desc: 'Couple photo engraved on wood. Perfect anniversary gift (100×100mm wood peices Varnished & finished. Customized orders are available!(20X20 cm, 30x30 cm Price Depends on the size).',
+    desc: 'Couple photo engraved on wood, varnished & finished. Perfect anniversary gift. Choose your wood size below. Customized orders are available!',
     isCustom: true,
   },
   {
@@ -123,6 +147,19 @@ const PRODUCTS = [
     isCustom: true,
   },
   {
+    id: 13,
+    name: 'PCB Prototype',
+    category: 'pcb custom',
+    price: null,
+    priceText: 'From Rs 650',
+    section: 'pcb',
+    notePrompt: 'Anything we should know?',
+    badge: 'New',
+    icon: '<img src="images/pcb.svg" alt="" style="width:100%;height:100%;object-fit:cover;" />',
+    desc: 'Single-sided PCB made from your own design. Upload your file to see your board, its size and the price.',
+    isCustom: true,
+  },
+  {
     id: 12,
     name: 'Full Custom Order',
     category: 'custom',
@@ -152,23 +189,38 @@ function renderProducts(filter) {
         <div class="product-cat">${p.category.split(' ').map(c => c.toUpperCase()).join(' · ')}</div>
         <div class="product-name">${p.name}</div>
         <div class="product-desc">${p.desc}</div>
+        ${p.woodSizes ? `
+        <label class="size-picker">
+          <span>Wood size</span>
+          <select id="size-${p.id}" onchange="showSizePrice(${p.id})">
+            ${WOOD_SIZES.map(size => `<option value="${size}">${sizeText(size)}</option>`).join('')}
+          </select>
+        </label>` : ''}
         <div class="product-footer">
           <div class="product-price">
-            ${p.price ? 'Rs ' + p.price : 'Quote'}
-            ${p.price ? '<span>/ piece</span>' : ''}
+            ${p.woodSizes ? `<b id="price-${p.id}">Rs ${woodPrice(WOOD_SIZES[0]).toLocaleString()}</b>`
+              : p.price ? 'Rs ' + p.price : p.priceText || 'Quote'}
+            ${p.woodSizes || p.price ? '<span>/ piece</span>' : ''}
           </div>
           <div class="product-btn-row">
             ${p.category.includes('3d')
               ? `<a href="3d-calculator.html" class="calc-mini-btn" title="Get instant price estimate">🖩 Quote</a>`
               : ''}
-            ${p.price
+            ${p.woodSizes || p.price
               ? `<button class="add-to-cart" onclick="addToCart(${p.id})">+ Add</button>`
-              : `<button class="add-to-cart custom-order" onclick="scrollToSection('custom')">✏️ Order</button>`}
+              : `<button class="add-to-cart custom-order" onclick="scrollToSection('${p.section || 'custom'}')">${p.section === 'pcb' ? '⬆️ Upload' : '✏️ Order'}</button>`}
           </div>
         </div>
       </div>
     </div>
   `).join('');
+}
+
+
+/* ── WOOD SIZE MENU ── */
+function showSizePrice(id) {
+  const size = document.getElementById(`size-${id}`).value;
+  document.getElementById(`price-${id}`).textContent = 'Rs ' + woodPrice(size).toLocaleString();
 }
 
 

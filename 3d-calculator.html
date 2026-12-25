@@ -4,18 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D Print Calculator — HRTE Creations</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/app-icon.png" />
+  <meta name="theme-color" content="#000000" />
   <link rel="stylesheet" href="css/calculator.css" />
+  <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
 
 <!-- NAVBAR -->
 <nav>
-  <a href="index.html" class="nav-logo">
-    <div class="logo-icon">HR</div>
+  <a class='nav-logo' href='/'>
+    <img class="logo-icon" src="images/logo-small.png" alt="" />
     <div class="logo-text">HRTE<span>Creations</span></div>
   </a>
-  <a href="index.html" class="back-btn">← Back to Store</a>
+  <a class='back-btn' href='/'>← Back to Store</a>
 </nav>
 
 <!-- PAGE HERO -->
@@ -41,7 +45,7 @@
     <!-- PROGRESS BAR -->
     <div class="processing" id="processing">
       <div style="font-size:32px;margin-bottom:12px;">📐</div>
-      <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--cream);margin-bottom:6px;">Analysing your models</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--heading);margin-bottom:6px;">Analysing your models</div>
       <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
       <div class="progress-label" id="progressLabel">Reading files...</div>
       <div class="progress-step"  id="progressStep"></div>
@@ -126,8 +130,8 @@
           <span class="infill-val" id="infillVal">20%</span>
         </div>
         <div style="display:flex;justify-content:space-between;margin-top:4px;">
-          <span style="font-size:11px;color:var(--muted)">Light (10%)</span>
-          <span style="font-size:11px;color:var(--muted)">Solid (100%)</span>
+          <span style="font-size:13px;color:var(--muted)">Light (10%)</span>
+          <span style="font-size:13px;color:var(--muted)">Solid (100%)</span>
         </div>
       </div>
 
@@ -138,7 +142,7 @@
           <button class="qty-btn" onclick="changeQty(-1)">−</button>
           <span class="qty-num" id="qtyNum">1</span>
           <button class="qty-btn" onclick="changeQty(1)">+</button>
-          <span style="font-size:13px;color:var(--muted);margin-left:8px">sets</span>
+          <span style="font-size:15px;color:var(--muted);margin-left:8px">sets</span>
         </div>
       </div>
 
@@ -174,15 +178,15 @@
         <div class="price-total">
           <div>
             <div class="price-total-label">Total Price</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;" id="pb-persub">for all files</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;" id="pb-persub">for all files</div>
           </div>
           <div style="text-align:right;">
             <div class="price-total-amount" id="pb-total">Rs 0</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:4px;" id="pb-totalqty"></div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;" id="pb-totalqty"></div>
           </div>
         </div>
-        <div style="padding:0 24px 16px;text-align:right;">
-          <button onclick="resetAll()" style="background:none;border:1px solid var(--border);color:var(--muted);padding:6px 16px;border-radius:20px;font-size:12px;cursor:pointer;font-family:'DM Sans';transition:all .2s;"
+        <div style="padding:14px 24px 16px;text-align:right;">
+          <button onclick="resetAll()" style="background:none;border:1px solid var(--border);color:var(--muted);padding:6px 16px;border-radius:20px;font-size:14px;cursor:pointer;font-family:'DM Sans';transition:all .2s;"
             onmouseover="this.style.borderColor='#e74c3c';this.style.color='#e74c3c'"
             onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
             🗑️ Clear All Files
@@ -216,7 +220,7 @@
       <!-- Divider -->
       <div style="display:flex;align-items:center;gap:10px;margin:16px 0 12px;">
         <div style="flex:1;height:1px;background:var(--border);"></div>
-        <span style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">and upload your STL directly</span>
+        <span style="font-size:13px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">and upload your STL directly</span>
         <div style="flex:1;height:1px;background:var(--border);"></div>
       </div>
 
@@ -226,7 +230,7 @@
          class="gform-btn">
         📋 Submit Order with STL File via Google Form
       </a>
-      <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5;">
+      <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5;">
         Upload your STL file directly to us via Google Form<br/>— saved to our Google Drive instantly ✅
       </p>
 

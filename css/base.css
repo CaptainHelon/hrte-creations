@@ -9,19 +9,29 @@
 /* ── COLOUR & SPACING VARIABLES ──
    Change these to restyle the whole site instantly */
 :root {
-  --bg:         #0a0a0a;    /* main background */
-  --surface:    #131313;    /* card backgrounds */
-  --surface2:   #1c1c1c;    /* input backgrounds */
-  --border:     #2a2a2a;    /* borders */
-  --amber:      #c8853a;    /* primary accent */
-  --amber-lt:   #e8a05a;    /* hover accent */
-  --orange:     #ff6b2b;    /* badge colour */
-  --cream:      #f5efe6;    /* heading text */
-  --text:       #e8e0d5;    /* body text */
-  --muted:      #7a7060;    /* subtle text */
+  --bg:         #ffffff;    /* main background */
+  --surface:    #f6f6f6;    /* card backgrounds */
+  --surface2:   #ececec;    /* input backgrounds */
+  --border:     #d6d6d6;    /* borders */
+  --accent:     #000000;    /* buttons, prices, highlights */
+  --accent-lt:  #333333;    /* button hover */
+  --on-accent:  #ffffff;    /* text on buttons */
+  --badge:      #000000;    /* badge colour */
+  --heading:    #0a0a0a;    /* heading text */
+  --text:       #1f1f1f;    /* body text */
+  --muted:      #5c5c5c;    /* subtle text */
   --white:      #ffffff;
   --radius:     12px;       /* default border radius */
   --cart-width: 380px;      /* cart sidebar width */
+}
+
+/* ── BLACK AREAS ──
+   These parts have a black background with white text.
+   Remove a name from this list to make that part white again */
+nav, .hero, .gallery, footer {
+  --bg: #000; --surface: #000; --surface2: #1c1c1c; --border: #444;
+  --accent: #fff; --accent-lt: #ddd; --badge: #fff; --on-accent: #000;
+  --heading: #fff; --text: #ededed; --muted: #b8b8b8;
 }
 
 /* ── BASE ── */
@@ -38,7 +48,7 @@ body {
 /* ── SCROLLBAR ── */
 ::-webkit-scrollbar       { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
 
 /* ── SHARED SECTION STYLES ── */
 section { padding: 100px 48px; }
@@ -46,11 +56,11 @@ section { padding: 100px 48px; }
 .section-header { margin-bottom: 60px; }
 
 .section-tag {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -60,36 +70,36 @@ section { padding: 100px 48px; }
   content: '';
   width: 30px;
   height: 1.5px;
-  background: var(--amber);
+  background: var(--accent);
 }
 
 .section-title {
   font-family: 'Playfair Display', serif;
   font-size: clamp(32px, 4vw, 54px);
   font-weight: 700;
-  color: var(--cream);
+  color: var(--heading);
   line-height: 1.1;
 }
-.section-title em { font-style: italic; color: var(--amber); }
+.section-title em { font-style: italic; color: var(--accent); }
 
 .section-sub {
   color: var(--muted);
-  font-size: 16px;
+  font-size: 17px;
   margin-top: 14px;
-  font-weight: 300;
+  font-weight: 400;
   max-width: 500px;
   line-height: 1.7;
 }
 
 /* ── SHARED BUTTONS ── */
 .btn-primary {
-  background: var(--amber);
-  color: #000;
+  background: var(--accent);
+  color: var(--on-accent);
   border: none;
   padding: 16px 36px;
   border-radius: 50px;
   font-family: 'DM Sans', sans-serif;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
@@ -100,19 +110,19 @@ section { padding: 100px 48px; }
   letter-spacing: 0.3px;
 }
 .btn-primary:hover {
-  background: var(--amber-lt);
+  background: var(--accent-lt);
   transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(200,133,58,0.3);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--cream);
+  color: var(--heading);
   border: 1.5px solid var(--border);
   padding: 16px 36px;
   border-radius: 50px;
   font-family: 'DM Sans', sans-serif;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
@@ -121,7 +131,7 @@ section { padding: 100px 48px; }
   gap: 8px;
   transition: all 0.25s;
 }
-.btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ── SCROLL REVEAL ANIMATION ── */
 .reveal {
@@ -138,11 +148,11 @@ section { padding: 100px 48px; }
   left: 50%;
   transform: translateX(-50%) translateY(100px);
   background: var(--surface);
-  border: 1px solid var(--amber);
-  color: var(--cream);
+  border: 1px solid var(--accent);
+  color: var(--heading);
   padding: 14px 24px;
   border-radius: 50px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   z-index: 3000;
   transition: transform 0.4s;

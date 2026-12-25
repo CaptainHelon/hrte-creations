@@ -4,8 +4,10 @@
    save to localStorage
    ══════════════════════════════════════════════ */
 
-/* Only the product id, quantity and note are saved.
-   Names and prices always come from products.js, so a price
+/* Each cart line is { key, id, qty, note } plus one of:
+     size          → wood size such as '20x15'; its price is worked out in products.js
+     price + label → a price worked out for this customer's own item, and its details
+   Lines with neither use the price in products.js, so a price
    change there also reaches carts that customers saved earlier. */
 let cart = loadCart();
 
@@ -16,11 +18,36 @@ function loadCart() {
   } catch { /* unreadable cart: start empty */ }
 
   return saved
-    .filter(i => i.qty > 0 && PRODUCTS.some(p => p.id === i.id && p.price))
-    .map(i => ({ id: i.id, qty: i.qty, note: i.note || '' }));
+    .filter(i => i.qty > 0 && PRODUCTS.some(p => p.id === i.id))
+    .map(i => {
+      const line = { ...i, note: i.note || '' };
+      if (getProduct(i.id).woodSizes && !WOOD_SIZES.includes(i.size)) line.size = WOOD_SIZES[0];
+      line.key = i.key || lineKey(line);
+      return line;
+    })
+    .filter(line => unitPrice(line) > 0);
 }
 
-/* Pictures customers add, by product id: { 2: [{ file, url }] }.
+function lineKey(line) {
+  return line.size ? `${line.id}-${line.size}` : String(line.id);
+}
+
+function getLine(key) {
+  return cart.find(i => i.key === key);
+}
+
+function unitPrice(line) {
+  if (line.size)  return woodPrice(line.size);
+  return line.price || getProduct(line.id).price;
+}
+
+/* Product name with its size or details, as plain text */
+function lineName(line) {
+  const extra = line.size ? sizeText(line.size) : line.label;
+  return getProduct(line.id).name + (extra ? ` (${extra})` : '');
+}
+
+/* Pictures customers add, by cart line key: { '2': [{ file, url }] }.
    Kept in memory only, so they must be added again after a page reload. */
 const photos = {};
 const MAX_PHOTOS = 5;
@@ -30,7 +57,7 @@ function getProduct(id) {
 }
 
 function cartTotal() {
-  return cart.reduce((sum, i) => sum + getProduct(i.id).price * i.qty, 0);
+  return cart.reduce((sum, i) => sum + unitPrice(i) * i.qty, 0);
 }
 
 function escapeHtml(text) {
@@ -42,36 +69,51 @@ function escapeHtml(text) {
 
 /* ── ADD TO CART ── */
 function addToCart(id) {
-  const existing = cart.find(i => i.id === id);
+  const p    = getProduct(id);
+  const line = { id };
+  if (p.woodSizes) line.size = document.getElementById(`size-${id}`).value;
 
+  const added = addLine(line);
+  showToast(`✅ ${lineName(added)} added!` + (p.photoUpload ? ' Open the cart to add your picture.' : ''));
+}
+
+/* Adds one line: { id }, { id, size } or { id, price, label }.
+   The same product and size joins the line already in the cart;
+   an item with its own price always gets a new line. */
+function addLine({ id, size, price, label }) {
+  const line = { id, qty: 1, note: '' };
+  if (size)  line.size = size;
+  if (price) Object.assign(line, { price, label });
+  line.key = price ? `${id}-${Date.now().toString(36)}` : lineKey(line);
+
+  const existing = getLine(line.key);
   if (existing) {
     existing.qty++;
   } else {
-    cart.push({ id, qty: 1, note: '' });
+    cart.push(line);
   }
 
   refreshCart();
-  const p = getProduct(id);
-  showToast(p.photoUpload ? `✅ ${p.name} added! Open the cart to add your picture.` : `✅ ${p.name} added!`);
+  return existing || line;
 }
 
 
 /* ── REMOVE FROM CART ── */
-function removeFromCart(id) {
-  delete photos[id];
-  cart = cart.filter(i => i.id !== id);
+function removeFromCart(key) {
+  delete photos[key];
+  cart = cart.filter(i => i.key !== key);
   refreshCart();
 }
 
 
 /* ── CHANGE QUANTITY ── */
-function changeQty(id, delta) {
-  const item = cart.find(i => i.id === id);
+function changeQty(key, delta) {
+  const item = getLine(key);
   if (!item) return;
 
   item.qty += delta;
   if (item.qty <= 0) {
-    removeFromCart(id);
+    removeFromCart(key);
   } else {
     refreshCart();
   }
@@ -79,8 +121,8 @@ function changeQty(id, delta) {
 
 
 /* ── PERSONAL DETAILS (name to engrave, phone model…) ── */
-function setNote(id, text) {
-  const item = cart.find(i => i.id === id);
+function setNote(key, text) {
+  const item = getLine(key);
   if (!item) return;
   item.note = text;
   saveCart();
@@ -88,8 +130,8 @@ function setNote(id, text) {
 
 
 /* ── PICTURES FOR PRINTING / ENGRAVING ── */
-function addPhotos(id, input) {
-  const list  = photos[id] || (photos[id] = []);
+function addPhotos(key, input) {
+  const list  = photos[key] || (photos[key] = []);
   const added = [...input.files].filter(f => f.type.startsWith('image/'));
 
   if (added.length < input.files.length) {
@@ -103,24 +145,24 @@ function addPhotos(id, input) {
   renderCartItems();
 }
 
-function removePhoto(id, index) {
-  const [removed] = photos[id].splice(index, 1);
+function removePhoto(key, index) {
+  const [removed] = photos[key].splice(index, 1);
   URL.revokeObjectURL(removed.url);
   renderCartItems();
 }
 
-function photoBox(id) {
-  const list = photos[id] || [];
+function photoBox(key) {
+  const list = photos[key] || [];
   return `
         <div class="cart-photos">
           ${list.map((photo, n) => `
-          <button type="button" class="cart-photo" aria-label="Remove picture ${n + 1}" onclick="removePhoto(${id}, ${n})">
+          <button type="button" class="cart-photo" aria-label="Remove picture ${n + 1}" onclick="removePhoto('${key}', ${n})">
             <img src="${photo.url}" alt="Your picture ${n + 1}" /><span>✕</span>
           </button>`).join('')}
           ${list.length < MAX_PHOTOS ? `
           <label class="cart-photo-add">
             📷 ${list.length ? 'Add another' : 'Upload your picture'}
-            <input type="file" accept="image/*" multiple onchange="addPhotos(${id}, this)" />
+            <input type="file" accept="image/*" multiple onchange="addPhotos('${key}', this)" />
           </label>` : ''}
         </div>`;
 }
@@ -128,7 +170,7 @@ function photoBox(id) {
 
 /* ── EMPTY THE CART ── */
 function clearCart() {
-  Object.keys(photos).forEach(id => delete photos[id]);
+  Object.keys(photos).forEach(key => delete photos[key]);
   cart = [];
   refreshCart();
 }
@@ -173,25 +215,26 @@ function renderCartItems() {
   }
 
   container.innerHTML = cart.map(i => {
-    const p = getProduct(i.id);
+    const p    = getProduct(i.id);
+    const name = escapeHtml(lineName(i));
     return `
     <div class="cart-item">
       <div class="cart-item-icon">${p.icon}</div>
       <div class="cart-item-details">
-        <div class="cart-item-name">${p.name}</div>
-        <div class="cart-item-price">Rs ${(p.price * i.qty).toLocaleString()}</div>
+        <div class="cart-item-name">${name}</div>
+        <div class="cart-item-price">Rs ${(unitPrice(i) * i.qty).toLocaleString()}</div>
         <div class="cart-qty">
-          <button class="qty-btn" aria-label="Reduce quantity" onclick="changeQty(${i.id}, -1)">−</button>
+          <button class="qty-btn" aria-label="Reduce quantity" onclick="changeQty('${i.key}', -1)">−</button>
           <span class="qty-val">${i.qty}</span>
-          <button class="qty-btn" aria-label="Increase quantity" onclick="changeQty(${i.id}, 1)">+</button>
+          <button class="qty-btn" aria-label="Increase quantity" onclick="changeQty('${i.key}', 1)">+</button>
         </div>
         <input type="text" class="form-input cart-note" maxlength="200"
-               aria-label="Details for ${p.name}"
+               aria-label="Details for ${name}"
                placeholder="${p.notePrompt || 'Name, text or size you want'}"
-               value="${escapeHtml(i.note)}" oninput="setNote(${i.id}, this.value)" />
-        ${p.photoUpload ? photoBox(i.id) : ''}
+               value="${escapeHtml(i.note)}" oninput="setNote('${i.key}', this.value)" />
+        ${p.photoUpload ? photoBox(i.key) : ''}
       </div>
-      <button class="cart-item-remove" aria-label="Remove ${p.name}" onclick="removeFromCart(${i.id})">🗑️</button>
+      <button class="cart-item-remove" aria-label="Remove ${name}" onclick="removeFromCart('${i.key}')">🗑️</button>
     </div>`;
   }).join('');
 }

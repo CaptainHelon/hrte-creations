@@ -5,7 +5,7 @@
 
 <meta property="og:title" content="HRTE Creations — Laser & 3D Print Studio Sri Lanka" />
 <meta property="og:description" content="Custom laser engraving, CNC cutting & 3D printing in Sri Lanka. Order online at hrtecreations.com" />
-<meta property="og:image" content="https://hrtecreations.com/images/tig2.jpeg" />
+<meta property="og:image" content="https://hrtecreations.com/images/share.png" />
 <meta property="og:url" content="https://hrtecreations.com" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,10 +13,12 @@
   <title>HRTE Creations – Laser & 3D Print Studio</title>
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23c8853a'/><text y='.9em' x='50%' text-anchor='middle' font-size='58' font-family='serif' font-weight='900' fill='black'>HR</text></svg>" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/app-icon.png" />
+  <meta name="theme-color" content="#000000" />
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
 
   <!-- ══ CSS FILES — edit individual files instead of one huge style.css ══
        base.css       → colours, fonts, variables, shared buttons
@@ -24,27 +26,32 @@
        hero.css       → hero slideshow, stats bar, service cards
        shop.css       → product grid, filter buttons, product cards
        forms.css      → custom order form, gallery, testimonials, footer
+       pcb.css        → PCB prototyping section
        cart-modal.css → cart sidebar + checkout modal
        responsive.css → mobile/tablet breakpoints
+       animations.css → text animations
   -->
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/navbar.css" />
   <link rel="stylesheet" href="css/hero.css" />
   <link rel="stylesheet" href="css/shop.css" />
   <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/pcb.css" />
   <link rel="stylesheet" href="css/cart-modal.css" />
   <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
 
 <!-- ══ NAVBAR ══════════════════════════════════════════ -->
 <nav id="navbar">
   <a href="#" class="nav-logo">
-    <div class="logo-icon">HR</div>
+    <img class="logo-icon" src="images/logo-small.png" alt="" />
     <div class="logo-text">HRTE<span>Creations</span></div>
   </a>
   <ul class="nav-links">
     <li><a href="#shop">Shop</a></li>
+    <li><a href="#pcb">PCB</a></li>
     <li><a href="#custom">Custom Order</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#about">About</a></li>
@@ -92,7 +99,7 @@
 
   <div class="hero-content">
     <div class="hero-tag">🔥 Sri Lanka's Custom Maker Studio</div>
-    <h1>Crafted<br/>With <em>Laser<br/>Precision</em></h1>
+    <h1><span class="rise rise-1">Crafted</span><br/><span class="rise rise-2">With</span> <em>Laser</em><br/><em class="second">Precision</em></h1>
     <p>Custom laser engraving, CNC cutting & 3D printing — from personalised gifts to business signage. Every piece, uniquely yours. We provide the most chepest price for you orders</p>
     <div class="hero-actions">
       <a href="#shop"   class="btn-primary">🛍️ Shop Products</a>
@@ -116,17 +123,20 @@
 <div class="stats-bar">
   <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Orders Completed</div></div>
   <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Custom Made</div></div>
-  <div class="stat"><div class="stat-num">3</div>   <div class="stat-label">Services Offered</div></div>
+  <div class="stat"><div class="stat-num">4</div>   <div class="stat-label">Services Offered</div></div>
   <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Customer Rating</div></div>
 </div>
 
 
 <!-- ══ SERVICES / CATEGORIES ════════════════════════════ -->
 <section class="categories" id="about">
-  <div class="section-header reveal">
-    <div class="section-tag">What We Do</div>
-    <h2 class="section-title">Our <em>Services</em></h2>
-    <p class="section-sub">Three machines, infinite possibilities — all under one roof in Sri Lanka.</p>
+  <div class="section-header about-head reveal">
+    <div>
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Our <em>Services</em></h2>
+      <p class="section-sub">Three machines, infinite possibilities — all under one roof in Sri Lanka.</p>
+    </div>
+    <img class="about-logo" src="images/logo.png" alt="HRTE Creations logo" />
   </div>
 
   <div class="cat-grid reveal">
@@ -198,6 +208,101 @@
   </div>
   <!-- Products injected by js/products.js → renderProducts() -->
   <div class="products-grid reveal" id="productsGrid"></div>
+</section>
+
+
+<!-- ══ PCB PROTOTYPING ═══════════════════════════════════
+     Prices, smallest and largest size: top of js/pcb.js
+════════════════════════════════════════════════════════ -->
+<section class="pcb" id="pcb">
+  <div class="section-header reveal">
+    <div class="section-tag">New Service</div>
+    <h2 class="section-title">PCB <em>Prototyping</em></h2>
+    <p class="section-sub">Upload your circuit board design. See it in black and white, with its real size and price, and order it right away.</p>
+  </div>
+
+  <div class="pcb-layout" id="pcb-intro">
+    <label class="pcb-drop" id="pcb-drop">
+      <input type="file" id="pcb-file" multiple aria-describedby="pcb-formats" />
+      <img src="images/pcb.svg" alt="" />
+      <strong id="pcb-drop-title">Upload your PCB design</strong>
+      <span id="pcb-formats">Gerber ZIP, PDF, SVG, PNG or JPG</span>
+      <b class="pcb-drop-btn">Choose file</b>
+    </label>
+    <div class="custom-steps">
+      <div class="custom-step">
+        <div class="step-num">1</div>
+        <div class="step-text"><h4>Export your board</h4><p>In KiCad, EasyEDA, Proteus, Eagle or Altium, export the copper layer as Gerber, PDF or SVG at 100% size. These files hold the real size of your board.</p></div>
+      </div>
+      <div class="custom-step">
+        <div class="step-num">2</div>
+        <div class="step-text"><h4>Check the preview</h4><p>Black is the copper that stays. You also see the size and the price. If you upload a picture, we may ask you for the board's width.</p></div>
+      </div>
+      <div class="custom-step">
+        <div class="step-num">3</div>
+        <div class="step-text"><h4>Add it to your cart</h4><p>Boards are single-sided, from 5 × 5 cm up to 28 × 28 cm.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="pcb-error" id="pcb-error" role="alert" hidden></p>
+
+  <div class="pcb-layout" id="pcb-result" hidden>
+    <figure class="pcb-sheet">
+      <div class="pcb-drawing">
+        <span class="pcb-dim pcb-dim-w" id="pcb-dim-w"></span>
+        <span class="pcb-dim pcb-dim-h" id="pcb-dim-h"></span>
+        <canvas id="pcb-canvas" role="img" aria-label="Your board in black and white"></canvas>
+      </div>
+      <figcaption>
+        <img src="images/logo-small.png" alt="HRTE Creations" />
+        <span>Black is copper. The logo is not printed on your board.</span>
+      </figcaption>
+    </figure>
+
+    <div class="pcb-panel">
+      <div class="pcb-filebar">
+        <span id="pcb-filename"></span>
+        <button type="button" onclick="removeBoard()">Change file</button>
+      </div>
+
+      <div class="form-group" id="pcb-view-row">
+        <label for="pcb-view" id="pcb-view-question"></label>
+        <select class="form-select" id="pcb-view"></select>
+      </div>
+
+      <div class="pcb-fact">
+        <span>Board size</span>
+        <strong id="pcb-size"></strong>
+        <p id="pcb-size-note"></p>
+      </div>
+      <div class="form-group" id="pcb-width-row">
+        <label for="pcb-width" id="pcb-width-label"></label>
+        <div class="pcb-unit"><input class="form-input" id="pcb-width" inputmode="decimal" autocomplete="off" /><span>cm wide</span></div>
+      </div>
+
+      <div class="pcb-tools">
+        <button type="button" id="pcb-mirror" aria-pressed="false">Mirror</button>
+        <button type="button" id="pcb-invert" aria-pressed="false">Swap black and white</button>
+        <label id="pcb-trim-row"><input type="checkbox" id="pcb-trim" /> Cut off empty edges</label>
+      </div>
+      <p class="pcb-hint">You are looking at the copper side. Any letters on it should read normally. If they are backwards, press Mirror.</p>
+
+      <div class="pcb-buy">
+        <div class="pcb-fact">
+          <span>Price</span>
+          <strong class="pcb-price" id="pcb-price" aria-live="polite"></strong>
+          <p id="pcb-price-note"></p>
+        </div>
+        <div class="pcb-qty">
+          <button type="button" aria-label="Fewer boards" onclick="stepQty(-1)">−</button>
+          <input id="pcb-qty" inputmode="numeric" value="1" aria-label="Number of boards" />
+          <button type="button" aria-label="More boards" onclick="stepQty(1)">+</button>
+        </div>
+      </div>
+      <button type="button" class="pcb-add" id="pcb-add">🛒 Add to Cart</button>
+    </div>
+  </div>
 </section>
 
 
@@ -282,17 +387,17 @@
       <div class="form-group">
   <label class="form-label">Send Your Design / Photo</label>
   <a href="https://wa.me/94714754871" target="_blank"
-     style="display:flex;align-items:center;gap:14px;background:#0a0a0a;border:2px dashed #2a2a2a;border-radius:10px;padding:18px 20px;text-decoration:none;transition:border-color .2s;cursor:pointer;"
+     style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#ffffff;border:2px dashed #b5b5b5;border-radius:10px;padding:18px 20px;text-decoration:none;transition:border-color .2s;cursor:pointer;"
      onmouseover="this.style.borderColor='#25D366'"
-     onmouseout="this.style.borderColor='#2a2a2a'">
+     onmouseout="this.style.borderColor='#b5b5b5'">
     <span style="font-size:32px;">💬</span>
-    <div>
-      <div style="color:#f5efe6;font-size:14px;font-weight:600;margin-bottom:3px;">Send via WhatsApp</div>
-      <div style="color:#7a7060;font-size:12px;line-height:1.5;">Click here to open WhatsApp and send us<br/>your design, photo, logo or reference file directly.</div>
+    <div style="flex:1 1 180px;">
+      <div style="color:#0a0a0a;font-size:16px;font-weight:600;margin-bottom:3px;">Send via WhatsApp</div>
+      <div style="color:#5c5c5c;font-size:14px;line-height:1.5;">Click here to open WhatsApp and send us<br/>your design, photo, logo or reference file directly.</div>
     </div>
-    <span style="margin-left:auto;background:#25D366;color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;white-space:nowrap;">Open WhatsApp →</span>
+    <span style="margin-left:auto;background:#25D366;color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:20px;white-space:nowrap;">Open WhatsApp →</span>
   </a>
-  <p style="font-size:11px;color:#7a7060;margin-top:8px;text-align:center;">
+  <p style="font-size:13px;color:#5c5c5c;margin-top:8px;text-align:center;">
     Accepted: JPG · PNG · PDF · SVG · DXF · Any image format
   </p>
 </div>
@@ -379,10 +484,7 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="#" class="nav-logo">
-        <div class="logo-icon">HR</div>
-        <div class="logo-text">HRTE<span>Creations</span></div>
-      </a>
+      <a href="#"><img class="footer-logo" src="images/logo.png" alt="HRTE Creations" /></a>
       <p>Sri Lanka's premier custom laser engraving and 3D printing studio. We turn your ideas into handcrafted, precision-made realities.</p>
     </div>
     <div class="footer-col">
@@ -391,6 +493,7 @@
         <li><a href="#shop">Laser Engraving</a></li>
         <li><a href="#shop">CNC Cutting</a></li>
         <li><a href="#shop">3D Printing</a></li>
+        <li><a href="#pcb">PCB Prototyping</a></li>
         <li><a href="#custom">Custom Orders</a></li>
       </ul>
     </div>
@@ -527,11 +630,13 @@
      cart.js      → addToCart, removeFromCart, changeQty, updateCartUI
      checkout.js  → placeOrder, submitCustomOrder, payment — edit SHOP_WHATSAPP here
      ui.js        → slideshow, toast, navbar, scroll reveal, initialise
+     pcb.js       → PCB upload, preview, size and price
 -->
 <script src="js/products.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/checkout.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/pcb.js"></script>
 
 </body>
 </html>
